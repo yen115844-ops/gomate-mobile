@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+	<dict>
+		<key>CFBundleDevelopmentRegion</key>
+		<string>$(DEVELOPMENT_LANGUAGE)</string>
+		<key>CFBundleDisplayName</key>
+		<string>Đi cùng nhau</string>
+		<key>CFBundleExecutable</key>
+		<string>$(EXECUTABLE_NAME)</string>
+		<key>CFBundleIdentifier</key>
+		<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+		<key>CFBundleInfoDictionaryVersion</key>
+		<string>6.0</string>
+		<key>CFBundleName</key>
+		<string>mobile</string>
+		<key>CFBundlePackageType</key>
+		<string>APPL</string>
+		<key>CFBundleShortVersionString</key>
+		<string>$(FLUTTER_BUILD_NAME)</string>
+		<key>CFBundleSignature</key>
+		<string>????</string>
+		<key>CFBundleVersion</key>
+		<string>$(FLUTTER_BUILD_NUMBER)</string>
+		<key>LSRequiresIPhoneOS</key>
+		<true/>
+		<key>UILaunchStoryboardName</key>
+		<string>LaunchScreen</string>
+		<key>UIMainStoryboardFile</key>
+		<string>Main</string>
+		<key>UISupportedInterfaceOrientations</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
+		</array>
+		<key>UISupportedInterfaceOrientations~ipad</key>
+		<array>
+			<string>UIInterfaceOrientationPortrait</string>
+			<string>UIInterfaceOrientationPortraitUpsideDown</string>
+			<string>UIInterfaceOrientationLandscapeLeft</string>
+			<string>UIInterfaceOrientationLandscapeRight</string>
+		</array>
+		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<true/>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
+		<key>NSFaceIDUsageDescription</key>
+		<string>Ứng dụng sử dụng Face ID để xác thực bảo mật khi đăng nhập và thực hiện các giao dịch quan trọng.</string>
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Ứng dụng cần quyền truy cập vị trí để hiển thị các địa điểm và dịch vụ gần bạn, cũng như cung cấp chỉ đường chính xác.</string>
+		<key>NSLocationAlwaysUsageDescription</key>
+		<string>Ứng dụng cần quyền truy cập vị trí liên tục để gửi thông báo về các dịch vụ và ưu đãi tại các địa điểm gần bạn.</string>
+		<key>NSMicrophoneUsageDescription</key>
+		<string>Ứng dụng cần quyền truy cập microphone để sử dụng tính năng tìm kiếm bằng giọng nói và hỗ trợ khách hàng qua cuộc gọi.</string>
+		<key>NSSpeechRecognitionUsageDescription</key>
+		<string>Ứng dụng cần quyền nhận dạng giọng nói để chuyển đổi lệnh thoại thành văn bản khi tìm kiếm địa điểm và dịch vụ.</string>
+		<key>NSPhotoLibraryUsageDescription</key>
+		<string>Ứng dụng cần truy cập thư viện ảnh để cho phép bạn tải lên ảnh đại diện cá nhân và chia sẻ hình ảnh về địa điểm, dịch vụ.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>Ứng dụng cần truy cập vị trí của bạn để hiển thị bản đồ các địa điểm gần đây, cung cấp chỉ đường và gửi thông báo về dịch vụ địa phương.</string>
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
+		<key>NSMotionUsageDescription</key>
+		<string>This app requires access to the barometer to provide altitude information.</string>
+		<key>NSUserNotificationsUsageDescription</key>
+		<string>Ứng dụng cần gửi thông báo để cập nhật cho bạn về tin tức, ưu đãi và các hoạt động quan trọng.</string>
+		<key>UIBackgroundModes</key>
+		<array>
+			<string>fetch</string>
+			<string>remote-notification</string>
+		</array>
+		<key>UIStatusBarHidden</key>
+		<false/>
+	</dict>
+</plist>
