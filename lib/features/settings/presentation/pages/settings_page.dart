@@ -78,16 +78,26 @@ class _SettingsPageContentState extends State<_SettingsPageContent> {
               title: const Text('Chụp ảnh'),
               onTap: () async {
                 Navigator.pop(bottomSheetContext);
-                final image = await picker.pickImage(
-                  source: ImageSource.camera,
-                  maxWidth: 800,
-                  maxHeight: 800,
-                  imageQuality: 80,
-                );
-                if (image != null && context.mounted) {
-                  context.read<ProfileBloc>().add(
-                        ProfileAvatarUpdateRequested(imagePath: image.path),
-                      );
+                try {
+                  final image = await picker.pickImage(
+                    source: ImageSource.camera,
+                    maxWidth: 800,
+                    maxHeight: 800,
+                    imageQuality: 80,
+                  );
+                  if (image != null && context.mounted) {
+                    context.read<ProfileBloc>().add(
+                          ProfileAvatarUpdateRequested(imagePath: image.path),
+                        );
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Không thể truy cập camera. Vui lòng kiểm tra quyền truy cập.'),
+                      ),
+                    );
+                  }
                 }
               },
             ),
@@ -96,16 +106,26 @@ class _SettingsPageContentState extends State<_SettingsPageContent> {
               title: const Text('Chọn từ thư viện'),
               onTap: () async {
                 Navigator.pop(bottomSheetContext);
-                final image = await picker.pickImage(
-                  source: ImageSource.gallery,
-                  maxWidth: 800,
-                  maxHeight: 800,
-                  imageQuality: 80,
-                );
-                if (image != null && context.mounted) {
-                  context.read<ProfileBloc>().add(
-                        ProfileAvatarUpdateRequested(imagePath: image.path),
-                      );
+                try {
+                  final image = await picker.pickImage(
+                    source: ImageSource.gallery,
+                    maxWidth: 800,
+                    maxHeight: 800,
+                    imageQuality: 80,
+                  );
+                  if (image != null && context.mounted) {
+                    context.read<ProfileBloc>().add(
+                          ProfileAvatarUpdateRequested(imagePath: image.path),
+                        );
+                  }
+                } catch (e) {
+                  if (context.mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Không thể truy cập thư viện ảnh. Vui lòng kiểm tra quyền truy cập.'),
+                      ),
+                    );
+                  }
                 }
               },
             ),

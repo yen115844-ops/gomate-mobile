@@ -526,34 +526,64 @@ class _ChatRoomContentState extends State<_ChatRoomContent> {
                 if (!_isSearchMode) _buildInputArea(state, isBlocked),
                 // Emoji picker
                 if (_showEmojiPicker)
-                  SizedBox(
-                    height: 250,
+                  Container(
+                    height: 280,
+                    decoration: BoxDecoration(
+                      color: AppColors.surface,
+                      border: Border(
+                        top: BorderSide(color: AppColors.border, width: 0.5),
+                      ),
+                    ),
                     child: EmojiPicker(
+                      textEditingController: _messageController,
                       onEmojiSelected: _onEmojiSelected,
+                      onBackspacePressed: () {
+                        _messageController
+                          ..text = _messageController.text.characters.skipLast(1).toString()
+                          ..selection = TextSelection.fromPosition(
+                              TextPosition(offset: _messageController.text.length));
+                        setState(() {});
+                      },
                       config: Config(
-                        height: 250,
+                        height: 280,
                         checkPlatformCompatibility: true,
+                        viewOrderConfig: const ViewOrderConfig(),
                         emojiViewConfig: EmojiViewConfig(
-                          emojiSizeMax:
-                              28 *
-                              (foundation.defaultTargetPlatform ==
-                                      TargetPlatform.iOS
-                                  ? 1.30
-                                  : 1.0),
+                          columns: 8,
+                          emojiSizeMax: 28 * (foundation.defaultTargetPlatform == TargetPlatform.iOS ? 1.20 : 1.0),
+                          verticalSpacing: 0,
+                          horizontalSpacing: 0,
+                          gridPadding: EdgeInsets.zero,
                           backgroundColor: AppColors.surface,
+                          recentsLimit: 28,
+                          replaceEmojiOnLimitExceed: true,
+                          loadingIndicator: const SizedBox.shrink(),
+                          buttonMode: ButtonMode.MATERIAL,
+                          noRecents: Text(
+                            'Chưa có emoji gần đây',
+                            style: AppTypography.bodySmall.copyWith(
+                              color: AppColors.textHint,
+                            ),
+                          ),
                         ),
                         categoryViewConfig: CategoryViewConfig(
-                          initCategory: Category.SMILEYS,
+                          initCategory: Category.RECENT,
+                          recentTabBehavior: RecentTabBehavior.RECENT,
+                          tabBarHeight: 46,
                           backgroundColor: AppColors.surface,
                           indicatorColor: AppColors.primary,
+                          iconColor: AppColors.textHint,
                           iconColorSelected: AppColors.primary,
+                          backspaceColor: AppColors.primary,
+                          extraTab: CategoryExtraTab.BACKSPACE,
                         ),
                         bottomActionBarConfig: const BottomActionBarConfig(
                           enabled: false,
                         ),
-                        searchViewConfig: SearchViewConfig(
-                          backgroundColor: AppColors.surface,
-                          buttonIconColor: AppColors.textSecondary,
+                        skinToneConfig: SkinToneConfig(
+                          enabled: true,
+                          dialogBackgroundColor: AppColors.surface,
+                          indicatorColor: AppColors.textHint,
                         ),
                       ),
                     ),
@@ -815,49 +845,57 @@ class _ChatRoomContentState extends State<_ChatRoomContent> {
 
     return Container(
       padding: EdgeInsets.fromLTRB(
-        16,
         12,
-        16,
-        MediaQuery.of(context).padding.bottom ,
+        10,
+        12,
+        MediaQuery.of(context).padding.bottom + 8,
       ),
       decoration: BoxDecoration(
         color: AppColors.surface,
         boxShadow: [
           BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 8,
-            offset: const Offset(0, -2),
+            color: AppColors.shadow.withAlpha(40),
+            blurRadius: 12,
+            offset: const Offset(0, -4),
           ),
         ],
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.end,
         children: [
+          // Attachment button
           GestureDetector(
             onTap: () => _showAttachmentOptions(),
             child: Container(
-              width: 44,
-              height: 44,
+              width: 42,
+              height: 42,
+              margin: const EdgeInsets.only(bottom: 3),
               decoration: BoxDecoration(
-                color: AppColors.card,
+                color: AppColors.primary.withAlpha(20),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(color: AppColors.border),
               ),
               child: Icon(
                 Ionicons.add_outline,
-                color: AppColors.textSecondary,
-                size: 22,
+                color: AppColors.primary,
+                size: 24,
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
+          // Input field
           Expanded(
             child: Container(
+              constraints: const BoxConstraints(maxHeight: 120),
               decoration: BoxDecoration(
                 color: AppColors.card,
                 borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: AppColors.border),
+                border: Border.all(
+                  color: _showEmojiPicker ? AppColors.primary : AppColors.border,
+                  width: _showEmojiPicker ? 1.5 : 1,
+                ),
               ),
               child: Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
                 children: [
                   Expanded(
                     child: TextField(
@@ -865,17 +903,20 @@ class _ChatRoomContentState extends State<_ChatRoomContent> {
                       enabled: !isSending,
                       decoration: InputDecoration(
                         hintText: 'Nhập tin nhắn...',
-                        hintStyle: AppTypography.bodyLarge.copyWith(
+                        hintStyle: AppTypography.bodyMedium.copyWith(
                           color: AppColors.textHint,
                         ),
                         border: InputBorder.none,
                         contentPadding: const EdgeInsets.symmetric(
-                          horizontal: 20,
-                          vertical: 14,
+                          horizontal: 16,
+                          vertical: 12,
                         ),
+                        isDense: true,
                       ),
-                      style: AppTypography.bodyLarge,
-                      maxLines: 4,
+                      style: AppTypography.bodyMedium.copyWith(
+                        height: 1.4,
+                      ),
+                      maxLines: 5,
                       minLines: 1,
                       textCapitalization: TextCapitalization.sentences,
                       onTap: () {
@@ -890,18 +931,29 @@ class _ChatRoomContentState extends State<_ChatRoomContent> {
                       onSubmitted: (_) => _sendMessage(),
                     ),
                   ),
+                  // Emoji button
                   GestureDetector(
                     onTap: _toggleEmojiPicker,
                     child: Padding(
-                      padding: const EdgeInsets.only(right: 12),
-                      child: Icon(
-                        _showEmojiPicker
-                            ? Ionicons.keypad_outline
-                            : Ionicons.happy_outline,
-                        color: _showEmojiPicker
-                            ? AppColors.primary
-                            : AppColors.textHint,
-                        size: 22,
+                      padding: const EdgeInsets.only(right: 8, bottom: 8),
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: _showEmojiPicker 
+                              ? AppColors.primary.withAlpha(20)
+                              : Colors.transparent,
+                          borderRadius: BorderRadius.circular(18),
+                        ),
+                        child: Icon(
+                          _showEmojiPicker
+                              ? Ionicons.keypad_outline
+                              : Ionicons.happy_outline,
+                          color: _showEmojiPicker
+                              ? AppColors.primary
+                              : AppColors.textHint,
+                          size: 22,
+                        ),
                       ),
                     ),
                   ),
@@ -909,27 +961,52 @@ class _ChatRoomContentState extends State<_ChatRoomContent> {
               ),
             ),
           ),
-          const SizedBox(width: 12),
+          const SizedBox(width: 10),
+          // Send button
           GestureDetector(
             onTap: isSending ? null : _sendMessage,
             child: Container(
-              width: 48,
-              height: 48,
+              width: 46,
+              height: 46,
+              margin: const EdgeInsets.only(bottom: 1),
               decoration: BoxDecoration(
+                gradient: _messageController.text.trim().isEmpty || isSending
+                    ? null
+                    : LinearGradient(
+                        colors: [
+                          AppColors.primary,
+                          AppColors.primary.withAlpha(200),
+                        ],
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                      ),
                 color: _messageController.text.trim().isEmpty || isSending
-                    ? AppColors.primary.withAlpha(100)
-                    : AppColors.primary,
+                    ? AppColors.primary.withAlpha(80)
+                    : null,
                 shape: BoxShape.circle,
+                boxShadow: _messageController.text.trim().isNotEmpty && !isSending
+                    ? [
+                        BoxShadow(
+                          color: AppColors.primary.withAlpha(60),
+                          blurRadius: 8,
+                          offset: const Offset(0, 3),
+                        ),
+                      ]
+                    : null,
               ),
               child: isSending
                   ? const Padding(
-                      padding: EdgeInsets.all(12),
+                      padding: EdgeInsets.all(13),
                       child: CircularProgressIndicator(
                         strokeWidth: 2,
                         color: Colors.white,
                       ),
                     )
-                  : Icon(Ionicons.send_outline, color: AppColors.textWhite, size: 22),
+                  : Icon(
+                      Ionicons.send,
+                      color: AppColors.textWhite,
+                      size: 20,
+                    ),
             ),
           ),
         ],

@@ -57,6 +57,8 @@
 		<string>Ứng dụng cần quyền nhận dạng giọng nói để chuyển đổi lệnh thoại thành văn bản khi tìm kiếm địa điểm và dịch vụ.</string>
 		<key>NSPhotoLibraryUsageDescription</key>
 		<string>Ứng dụng cần truy cập thư viện ảnh để cho phép bạn tải lên ảnh đại diện cá nhân và chia sẻ hình ảnh về địa điểm, dịch vụ.</string>
+		<key>NSCameraUsageDescription</key>
+		<string>Ứng dụng cần quyền truy cập camera để chụp ảnh đại diện, ảnh xác minh danh tính và chia sẻ hình ảnh.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>Ứng dụng cần truy cập vị trí của bạn để hiển thị bản đồ các địa điểm gần đây, cung cấp chỉ đường và gửi thông báo về dịch vụ địa phương.</string>
 		<key>ITSAppUsesNonExemptEncryption</key>

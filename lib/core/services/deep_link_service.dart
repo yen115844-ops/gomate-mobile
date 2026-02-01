@@ -13,6 +13,8 @@ class DeepLinkService {
   /// Hỗ trợ hai format: actionType/actionId (backend Mate Social) hoặc type/object_id (format khác).
   /// Ví dụ: tin nhắn chat → actionType=chat, actionId=conversationId → mở trang chat.
   void handleNotificationNavigation(Map<String, dynamic> data) {
+    debugPrint('DeepLinkService.handleNotificationNavigation called with: $data');
+    
     String? actionType =
         (data['actionType'] ?? data['type']) as String?;
     String? actionId =
@@ -72,6 +74,7 @@ class DeepLinkService {
 
   void _navigateToBookingDetail(GoRouter router, String bookingId) {
     try {
+      debugPrint('Navigating to booking: /booking/$bookingId');
       router.push('/booking/$bookingId');
     } catch (e) {
       debugPrint('Failed to navigate to booking: $e');
@@ -80,6 +83,7 @@ class DeepLinkService {
 
   void _navigateToChat(GoRouter router, String conversationId) {
     try {
+      debugPrint('Navigating to chat: /chat/$conversationId');
       router.push('/chat/$conversationId');
     } catch (e) {
       debugPrint('Failed to navigate to chat: $e');
@@ -88,6 +92,7 @@ class DeepLinkService {
 
   void _navigateToWallet(GoRouter router) {
     try {
+      debugPrint('Navigating to wallet: /wallet');
       router.push('/wallet');
     } catch (e) {
       debugPrint('Failed to navigate to wallet: $e');

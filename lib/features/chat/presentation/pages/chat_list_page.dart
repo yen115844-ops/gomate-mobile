@@ -205,8 +205,8 @@ class _ChatListPageState extends State<ChatListPage> {
               ? response.conversations
               : response.conversations.where((conv) {
                   final name = (conv.otherUser?.name ?? '').toLowerCase();
-                  final lastMessage =
-                      (conv.lastMessagePreview ?? '').toLowerCase();
+                  final lastMessage = (conv.lastMessagePreview ?? '')
+                      .toLowerCase();
                   final lowerQuery = query.toLowerCase();
                   return name.contains(lowerQuery) ||
                       lastMessage.contains(lowerQuery);
@@ -244,7 +244,10 @@ class _ChatListPageState extends State<ChatListPage> {
                     color: AppColors.textHint,
                   ),
                   border: InputBorder.none,
-                  contentPadding: EdgeInsets.zero,
+                  contentPadding: EdgeInsets.symmetric(
+                    vertical: 10,
+                    horizontal: 10,
+                  ),
                 ),
                 style: AppTypography.bodyLarge,
                 onChanged: _filterConversations,
@@ -274,7 +277,10 @@ class _ChatListPageState extends State<ChatListPage> {
                   background: Container(
                     alignment: Alignment.centerRight,
                     padding: const EdgeInsets.only(right: 24),
-                    margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    margin: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
                     decoration: BoxDecoration(
                       color: AppColors.error,
                       borderRadius: BorderRadius.circular(12),
@@ -317,7 +323,9 @@ class _ChatListPageState extends State<ChatListPage> {
                       await _chatRepository.deleteConversation(convId);
                       if (mounted) {
                         setState(() {
-                          _conversations.removeWhere((c) => c.id == conversation.id);
+                          _conversations.removeWhere(
+                            (c) => c.id == conversation.id,
+                          );
                           _filterConversations(_searchController.text);
                         });
                         ScaffoldMessenger.of(context).showSnackBar(
@@ -420,7 +428,10 @@ class _ConversationItem extends StatelessWidget {
                         )
                       : null,
                   child: avatar.isEmpty
-                      ? const Icon(Ionicons.person_outline, color: AppColors.textHint)
+                      ? const Icon(
+                          Ionicons.person_outline,
+                          color: AppColors.textHint,
+                        )
                       : null,
                 ),
                 if (isOnline)

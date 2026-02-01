@@ -1,8 +1,8 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:ionicons/ionicons.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:ionicons/ionicons.dart';
 
 import '../../../../core/di/injection.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -895,16 +895,26 @@ class _EditProfileContentState extends State<_EditProfileContent> {
               title: const Text('Chụp ảnh'),
               onTap: () async {
                 Navigator.pop(bottomSheetContext);
-                final image = await picker.pickImage(
-                  source: ImageSource.camera,
-                  maxWidth: 800,
-                  maxHeight: 800,
-                  imageQuality: 80,
-                );
-                if (image != null && mounted) {
-                  context.read<ProfileBloc>().add(
-                        ProfileAvatarUpdateRequested(imagePath: image.path),
-                      );
+                try {
+                  final image = await picker.pickImage(
+                    source: ImageSource.camera,
+                    maxWidth: 800,
+                    maxHeight: 800,
+                    imageQuality: 80,
+                  );
+                  if (image != null && mounted) {
+                    context.read<ProfileBloc>().add(
+                          ProfileAvatarUpdateRequested(imagePath: image.path),
+                        );
+                  }
+                } catch (e) {
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Không thể truy cập camera. Vui lòng kiểm tra quyền truy cập.'),
+                      ),
+                    );
+                  }
                 }
               },
             ),
@@ -913,16 +923,26 @@ class _EditProfileContentState extends State<_EditProfileContent> {
               title: const Text('Chọn từ thư viện'),
               onTap: () async {
                 Navigator.pop(bottomSheetContext);
-                final image = await picker.pickImage(
-                  source: ImageSource.gallery,
-                  maxWidth: 800,
-                  maxHeight: 800,
-                  imageQuality: 80,
-                );
-                if (image != null && mounted) {
-                  context.read<ProfileBloc>().add(
-                        ProfileAvatarUpdateRequested(imagePath: image.path),
-                      );
+                try {
+                  final image = await picker.pickImage(
+                    source: ImageSource.gallery,
+                    maxWidth: 800,
+                    maxHeight: 800,
+                    imageQuality: 80,
+                  );
+                  if (image != null && mounted) {
+                    context.read<ProfileBloc>().add(
+                          ProfileAvatarUpdateRequested(imagePath: image.path),
+                        );
+                  }
+                } catch (e) {
+                  if (mounted) {
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Không thể truy cập thư viện ảnh. Vui lòng kiểm tra quyền truy cập.'),
+                      ),
+                    );
+                  }
                 }
               },
             ),

@@ -3,8 +3,8 @@ class ApiConfig {
   ApiConfig._();
 
   // Base URL - Change for production
-   static const String baseUrl = 'https://gomate-backend.trancongtien.io.vn/api';
-  // static const String baseUrl = 'http://localhost:3222/api';
+  //  static const String baseUrl = 'https://gomate-backend.trancongtien.io.vn/api';
+  static const String baseUrl = 'http://localhost:3222/api';
 
   // For iOS Simulator use: 'http://localhost:3000/api'
   // For Android Emulator use: 'http://10.0.2.2:3000/api'

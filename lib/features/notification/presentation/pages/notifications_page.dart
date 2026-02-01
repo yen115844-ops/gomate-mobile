@@ -163,8 +163,20 @@ class _NotificationsPageContent extends StatelessWidget {
       case 'wallet':
         context.push('/wallet');
         break;
+      case 'profile':
+        if (notification.actionId != null &&
+            notification.actionId!.isNotEmpty) {
+          context.push('/partner/${notification.actionId}');
+        }
+        break;
       case 'review':
-        // Navigate to review page
+        if (notification.actionId != null &&
+            notification.actionId!.isNotEmpty) {
+          context.push('/booking/${notification.actionId}/review');
+        }
+        break;
+      case 'safety':
+        context.push('/sos');
         break;
       default:
         // Do nothing

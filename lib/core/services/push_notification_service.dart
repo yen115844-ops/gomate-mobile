@@ -128,12 +128,15 @@ class PushNotificationService {
     final initialMessage = await _messaging.getInitialMessage();
     if (initialMessage != null) {
       debugPrint('App opened from terminated state via notification');
+      debugPrint('Initial message data: ${initialMessage.data}');
+      debugPrint('Initial message notification: ${initialMessage.notification?.title} - ${initialMessage.notification?.body}');
       _invokeTapCallback(Map<String, dynamic>.from(initialMessage.data));
     }
   }
 
   /// FCM data có thể Map<String, String?>; chuẩn hóa sang Map<String, dynamic> rồi gọi callback
   void _invokeTapCallback(Map<String, dynamic> rawData) {
+    debugPrint('Invoking tap callback with data: $rawData');
     final data = rawData.map((k, v) => MapEntry(k, v));
     _onNotificationTapCallback?.call(data);
   }
